@@ -72,6 +72,16 @@ jobs:
           git push origin main && echo "Приватный repo успешно обновлён!"
 
 
+      - name: Push two CSV files to another repo
+        uses: nkoppel/push-files-to-another-repository@v1.1.4
+        env:
+          API_TOKEN_GITHUB: ${{ env.PRIVATE_TOKEN }}
+        with:
+          source-files: 'WTI/10CL_ALL.csv WTI/10LO_ALL.csv'
+          destination-username: 'abudruev'
+          destination-repository: 'brent'
+          #destination-directory: 'csv-data'
+          commit-email: 'actions@github.com'
 
   notify-on-fail:
     runs-on: ubuntu-latest
