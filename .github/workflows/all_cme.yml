@@ -81,6 +81,7 @@ jobs:
           destination-username: 'abudruev'
           destination-repository: 'brent'
           #destination-directory: 'csv-data'
+          destination-branch: 'main'   # Ключевой параметр: явно указываем main вместо master
           commit-email: 'actions@github.com'
 
   notify-on-fail:
