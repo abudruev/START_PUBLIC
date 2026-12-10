@@ -77,7 +77,7 @@ jobs:
         env:
           API_TOKEN_GITHUB: ${{ env.PRIVATE_TOKEN }}
         with:
-          source-files: 'WTI/10CL_ALL.csv WTI/10LO_ALL.csv'
+          source-files: 'WTI/30CL_ALL.csv WTI/30LO_ALL.csv'
           destination-username: 'abudruev'
           destination-repository: 'brent'
           #destination-directory: 'csv-data'
