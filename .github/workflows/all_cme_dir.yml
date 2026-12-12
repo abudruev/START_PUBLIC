@@ -33,14 +33,6 @@ jobs:
           git clone https://x-access-token:${{ env.PRIVATE_TOKEN }}@github.com/abudruev/${{ env.CODE_FOLDER }}.git \
                     ${{ env.CODE_FOLDER }}/${{ env.PRIVATE_DATA_FOLDER }}
 
-      - name: Copy CSV to workspace root
-        run: |
-          cp ALL_CME/private-data/WTI/30CL_ALL.csv .
-          cp ALL_CME/private-data/WTI/30LO_ALL.csv .
-      
-      - name: Show top level
-        run: ls -la
-
           
       - name: Push CSV files to BRENT repository
         env:
@@ -48,8 +40,8 @@ jobs:
         run: |
           git clone https://x-access-token:${GH_TOKEN}@github.com/abudruev/BRENT.git brent_repo
 
-          cp 30CL_ALL.csv brent_repo/
-          cp 30LO_ALL.csv brent_repo/
+          cp ALL_CME/private-data/WTI/30CL_ALL.csv brent_repo/
+          cp ALL_CME/private-data/WTI/30LO_ALL.csv brent_repo/
 
           cd brent_repo
 
