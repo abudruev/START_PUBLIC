@@ -33,14 +33,8 @@ jobs:
           git clone https://x-access-token:${{ env.PRIVATE_TOKEN }}@github.com/abudruev/${{ env.CODE_FOLDER }}.git \
                     ${{ env.CODE_FOLDER }}/${{ env.PRIVATE_DATA_FOLDER }}
 
-      - name: Show current structure
-        run: ls -R .
-
-      - name: Show tree
-        run: |
-          sudo apt-get install -y tree > /dev/null
-          tree .
-
+      - name: Show WTI top level
+        run: ls -la ALL_CME/private-data/WTI
 
       - name: Push two CSV files to another repo
         uses: nkoppel/push-files-to-another-repository@v1.1.4
