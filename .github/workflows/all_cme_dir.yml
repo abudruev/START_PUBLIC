@@ -38,6 +38,10 @@ jobs:
           cp ALL_CME/private-data/WTI/30CL_ALL.csv .
           cp ALL_CME/private-data/WTI/30LO_ALL.csv .
       
+      - name: Show top level
+        run: ls -la
+
+          
       - name: Push two CSV files to another repo
         uses: nkoppel/push-files-to-another-repository@v1.1.4
         env:
