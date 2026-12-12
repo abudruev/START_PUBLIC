@@ -33,17 +33,18 @@ jobs:
           git clone https://x-access-token:${{ env.PRIVATE_TOKEN }}@github.com/abudruev/${{ env.CODE_FOLDER }}.git \
                     ${{ env.CODE_FOLDER }}/${{ env.PRIVATE_DATA_FOLDER }}
 
-      - name: Show WTI top level
-        run: ls -la ALL_CME/private-data/WTI
-
+      - name: Copy CSV to workspace root
+        run: |
+          cp ALL_CME/private-data/WTI/30CL_ALL.csv .
+          cp ALL_CME/private-data/WTI/30LO_ALL.csv .
+      
       - name: Push two CSV files to another repo
         uses: nkoppel/push-files-to-another-repository@v1.1.4
         env:
           API_TOKEN_GITHUB: ${{ env.PRIVATE_TOKEN }}
         with:
-          source-files: 'ALL_CME/private-data/WTI/30CL_ALL.csv ALL_CME/private-data/WTI/30LO_ALL.csv'
+          source-files: '30CL_ALL.csv 30LO_ALL.csv'
           destination-username: 'abudruev'
           destination-repository: 'brent'
-          #destination-directory: 'csv-data'
-          destination-branch: 'main'   # Ключевой параметр: явно указываем main вместо master
+          destination-branch: 'main'
           commit-email: 'actions@github.com'
