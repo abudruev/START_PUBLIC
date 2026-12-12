@@ -43,16 +43,16 @@ jobs:
               echo "=== Current working directory ==="
               pwd
               echo "=== Top level of temp-source ==="
-              ls -la temp-source/
+              ls -la ALL_CME/
               echo "=== Recursive tree (first 3 levels) ==="
-              find temp-source -maxdepth 3 -type f | head -100
+              find WTI -maxdepth 3 -type f | head -100
 
       - name: Push two CSV files to another repo
         uses: nkoppel/push-files-to-another-repository@v1.1.4
         env:
           API_TOKEN_GITHUB: ${{ env.PRIVATE_TOKEN }}
         with:
-          source-files: 'ALL_CME/WTI/30CL_ALL.csv ALL_CME/WTI/30LO_ALL.csv'
+          source-files: 'ALL_CME/private-data/WTI/30CL_ALL.csv ALL_CME/private-data/WTI/30LO_ALL.csv'
           destination-username: 'abudruev'
           destination-repository: 'brent'
           #destination-directory: 'csv-data'
