@@ -33,24 +33,14 @@ jobs:
           git clone https://x-access-token:${{ env.PRIVATE_TOKEN }}@github.com/abudruev/${{ env.CODE_FOLDER }}.git \
                     ${{ env.CODE_FOLDER }}/${{ env.PRIVATE_DATA_FOLDER }}
 
+      - name: Show current structure
+        run: ls -R .
 
-      - name: Show full structure of private-data
+      - name: Show tree
         run: |
-          echo "=== Current dir ==="
-          pwd
-          echo "=== Top level ==="
-          ls -la
-          echo "=== Full tree of private-data ==="
-          find START_PUBLIC -type f | sort
-          echo "=== Directory tree (dirs only) ==="
-          find START_PUBLIC -type d | sort
+          sudo apt-get install -y tree > /dev/null
+          tree .
 
-      - name: Find target CSV files
-        run: |
-            echo "=== All CSV files ==="
-            find START_PUBLIC -type f -name "*.csv" | sort
-            echo "=== Files matching 30CL_ALL / 30LO_ALL ==="
-            find START_PUBLIC -type f \( -name "30CL_ALL.csv" -o -name "30LO_ALL.csv" \) | sort
 
       - name: Push two CSV files to another repo
         uses: nkoppel/push-files-to-another-repository@v1.1.4
