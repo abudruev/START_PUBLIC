@@ -49,6 +49,6 @@ jobs:
         with:
           source-files: '30CL_ALL.csv 30LO_ALL.csv'
           destination-username: 'abudruev'
-          destination-repository: 'brent'
+          destination-repository: 'BRENT'
           destination-branch: 'main'
           commit-email: 'actions@github.com'
