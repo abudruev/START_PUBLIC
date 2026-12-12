@@ -34,18 +34,23 @@ jobs:
                     ${{ env.CODE_FOLDER }}/${{ env.PRIVATE_DATA_FOLDER }}
 
 
-      - name: Show full tree
+      - name: Show full structure of private-data
         run: |
-            find temp-source -type f | sort
+          echo "=== Current dir ==="
+          pwd
+          echo "=== Top level ==="
+          ls -la
+          echo "=== Full tree of private-data ==="
+          find private-data -type f | sort
+          echo "=== Directory tree (dirs only) ==="
+          find private-data -type d | sort
 
-      - name: List source repo structure
+      - name: Find target CSV files
         run: |
-              echo "=== Current working directory ==="
-              pwd
-              echo "=== Top level of temp-source ==="
-              ls -la ALL_CME/
-              echo "=== Recursive tree (first 3 levels) ==="
-              find WTI -maxdepth 3 -type f | head -100
+            echo "=== All CSV files ==="
+            find private-data -type f -name "*.csv" | sort
+            echo "=== Files matching 30CL_ALL / 30LO_ALL ==="
+            find private-data -type f \( -name "30CL_ALL.csv" -o -name "30LO_ALL.csv" \) | sort
 
       - name: Push two CSV files to another repo
         uses: nkoppel/push-files-to-another-repository@v1.1.4
