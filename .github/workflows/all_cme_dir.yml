@@ -42,13 +42,21 @@ jobs:
         run: ls -la
 
           
-      - name: Push two CSV files to another repo
-        uses: nkoppel/push-files-to-another-repository@v1.1.4
+      - name: Push CSV files to BRENT repository
         env:
-          API_TOKEN_GITHUB: ${{ env.PRIVATE_TOKEN }}
-        with:
-          source-files: '30CL_ALL.csv 30LO_ALL.csv'
-          destination-username: 'abudruev'
-          destination-repository: 'BRENT'
-          destination-branch: 'main'
-          commit-email: 'actions@github.com'
+          GH_TOKEN: ${{ secrets.NGSPOT_TOKEN }}
+        run: |
+          git clone https://x-access-token:${GH_TOKEN}@github.com/abudruev/BRENT.git brent_repo
+
+          cp 30CL_ALL.csv brent_repo/
+          cp 30LO_ALL.csv brent_repo/
+
+          cd brent_repo
+
+          git config user.name "github-actions[bot]"
+          git config user.email "actions@github.com"
+
+          git add 30CL_ALL.csv 30LO_ALL.csv
+
+          git commit -m "Update CME CSV files" || echo "No changes"
+          git push origin main
